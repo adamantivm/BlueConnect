@@ -107,10 +107,10 @@ class BlueConnectGoBluetoothDeviceData:
 
         raw_batt = int.from_bytes(data[9:11], byteorder="little")  # raw value in mV
         device.sensors["battery_voltage"] = raw_batt / 1000.0
-        BATT_MAX_MV = 3640
-        BATT_MIN_MV = 3400
+        BATT_MAX_MV = 3600
+        BATT_MIN_MV = 3100
         batt_percent = (raw_batt - BATT_MIN_MV) / (BATT_MAX_MV - BATT_MIN_MV) * 100.0
-        device.sensors["battery"] = max(0, min(batt_percent * 100, 100))
+        device.sensors["battery"] = max(0, min(batt_percent, 100))
 
         _LOGGER.debug("Got Status")
         return device
